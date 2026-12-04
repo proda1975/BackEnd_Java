@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5f8">
+    <title>Productos | Inventario</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Inventario, inicio">
+            <span class="brand-mark" aria-hidden="true">P</span>
+            <span>inventario<span class="brand-period">.</span></span>
+        </a>
+        <div class="connection" id="connection-status" role="status" aria-live="polite">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span id="connection-label">Conectando con la API...</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="intro">
+            <p class="eyebrow">GESTIÓN DE CATÁLOGO</p>
+            <h1>Productos</h1>
+            <p class="intro-copy">Administra tu inventario desde una sola pantalla.</p>
+        </section>
+
+        <div class="workspace">
+            <section class="panel form-panel" aria-labelledby="form-title">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-index">01 <span>/ PRODUCTO</span></p>
+                        <h2 id="form-title">Agregar producto</h2>
+                    </div>
+                </div>
+
+                <form id="product-form">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" name="nombre" type="text" maxlength="120"
+                           placeholder="Ej. Teclado mecánico" required>
+
+                    <label for="descripcion">Descripción <span class="optional">(opcional)</span></label>
+                    <textarea id="descripcion" name="descripcion" rows="3" maxlength="500"
+                              placeholder="Detalles del producto"></textarea>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="precio">Precio</label>
+                            <input id="precio" name="precio" type="number" min="0.01"
+                                   max="9999999999.99" step="0.01" placeholder="0,00" required>
+                        </div>
+                        <div>
+                            <label for="stock">Stock</label>
+                            <input id="stock" name="stock" type="number" min="0"
+                                   step="1" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="button button-primary" id="submit-button" type="submit">
+                            Guardar producto
+                        </button>
+                        <button class="button button-secondary" id="cancel-button" type="button" hidden>
+                            Cancelar
+                        </button>
+                    </div>
+                    <p class="feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="panel catalog-panel" aria-labelledby="catalog-title">
+                <div class="panel-heading catalog-heading">
+                    <div>
+                        <p class="section-index">02 <span>/ INVENTARIO</span></p>
+                        <h2 id="catalog-title">Tu catálogo</h2>
+                    </div>
+                    <span class="product-count" id="product-count">0 productos</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col">Stock</th>
+                                <th scope="col"><span class="visually-hidden">Acciones</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-list"></tbody>
+                    </table>
+                    <div class="empty-state" id="empty-state" hidden>
+                        <span class="empty-icon" aria-hidden="true">+</span>
+                        <strong>Aún no hay productos</strong>
+                        <span>Agrega uno con el formulario para empezar.</span>
+                    </div>
+                </div>
+                <p class="catalog-message" id="catalog-message" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+
+        <footer class="page-footer">
+            <span>API REST</span>
+            <code>/api/productos</code>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <span>Datos persistidos localmente</span>
+            <span class="footer-separator" aria-hidden="true">·</span>
+            <span>Contacto:</span>
+            <a class="contact-link" href="mailto:pablo.roda@gmail.com">pablo.roda@gmail.com</a>
+        </footer>
+    </main>
+</body>
+</html>
